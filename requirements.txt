@@ -1,0 +1,21 @@
+# Core environment: data preparation, scoring, DocTwin-Det training, MLLM evaluation.
+# Install torch for your CUDA version first (https://pytorch.org), then: pip install -r requirements.txt
+numpy
+scipy
+scikit-learn
+pillow
+tqdm
+imagehash
+pyarrow
+opencv-python-headless
+pytesseract          # also needs the tesseract binary (apt-get install tesseract-ocr)
+timm
+torchvision
+# MLLM evaluation and field extraction (install the provider you use)
+anthropic
+openai
+boto3
+# Qwen3-VL-8B fine-tuning
+transformers
+peft
+accelerate

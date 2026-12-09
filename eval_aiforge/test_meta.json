@@ -1,0 +1,209 @@
+{
+  "data_root": "doctwin_data/aiforge_v1",
+  "source": "Scam-AI/AIForge-Doc-v1",
+  "split": "testing",
+  "n_entries": 1613,
+  "n_negative": 801,
+  "n_fake": 812,
+  "neg_pools": [
+    "orig"
+  ],
+  "pool_for_setting": {
+    "F2": "orig"
+  },
+  "mask_area_bin_edges": [
+    0.000713,
+    0.00155,
+    0.002835,
+    0.005625
+  ],
+  "bbox_format": "tampered_bboxes = xywh (mask components)",
+  "problems": [],
+  "pair_kind": {
+    "exact": 90,
+    "corpus": 431,
+    "raw": 288,
+    "none": 3
+  },
+  "raw_recovered": 288,
+  "pair_kind_by_corpus": {
+    "cord": {
+      "corpus": 197,
+      "exact": 3
+    },
+    "sroie": {
+      "raw": 186,
+      "none": 3
+    },
+    "wildreceipt": {
+      "exact": 87,
+      "corpus": 169,
+      "raw": 83
+    },
+    "xfund": {
+      "corpus": 65,
+      "raw": 19
+    }
+  },
+  "exact_pairs": {
+    "same_size_share": 0.9947,
+    "mae_outside_mask_p50": 0.0,
+    "mae_outside_mask_p90": 0.0,
+    "identical_outside_mask_p50": 1.0
+  },
+  "page_size_by_corpus": {
+    "cord": {
+      "fake_wh_p50": [
+        864,
+        1296
+      ],
+      "auth_wh_p50": [
+        864,
+        1296
+      ],
+      "fake_sizes": 24,
+      "auth_sizes": 22
+    },
+    "sroie": {
+      "fake_wh_p50": [
+        812,
+        1701
+      ],
+      "auth_wh_p50": [
+        812,
+        1701
+      ],
+      "fake_sizes": 154,
+      "auth_sizes": 152
+    },
+    "wildreceipt": {
+      "fake_wh_p50": [
+        450,
+        550
+      ],
+      "auth_wh_p50": [
+        433,
+        493
+      ],
+      "fake_sizes": 154,
+      "auth_sizes": 154
+    },
+    "xfund": {
+      "fake_wh_p50": [
+        2480,
+        3508
+      ],
+      "auth_wh_p50": [
+        2480,
+        3508
+      ],
+      "fake_sizes": 2,
+      "auth_sizes": 1
+    },
+    "xfund_de_val": {
+      "fake_wh_p50": null,
+      "auth_wh_p50": [
+        2480,
+        3508
+      ],
+      "fake_sizes": 0,
+      "auth_sizes": 1
+    },
+    "xfund_es_val": {
+      "fake_wh_p50": null,
+      "auth_wh_p50": [
+        2480,
+        3508
+      ],
+      "fake_sizes": 0,
+      "auth_sizes": 1
+    },
+    "xfund_fr_train": {
+      "fake_wh_p50": null,
+      "auth_wh_p50": [
+        2480,
+        3508
+      ],
+      "fake_sizes": 0,
+      "auth_sizes": 1
+    },
+    "xfund_fr_val": {
+      "fake_wh_p50": null,
+      "auth_wh_p50": [
+        2480,
+        3508
+      ],
+      "fake_sizes": 0,
+      "auth_sizes": 1
+    },
+    "xfund_it_val": {
+      "fake_wh_p50": null,
+      "auth_wh_p50": [
+        2480,
+        3508
+      ],
+      "fake_sizes": 0,
+      "auth_sizes": 1
+    },
+    "xfund_ja_val": {
+      "fake_wh_p50": null,
+      "auth_wh_p50": [
+        2480,
+        3508
+      ],
+      "fake_sizes": 0,
+      "auth_sizes": 1
+    },
+    "xfund_pt_val": {
+      "fake_wh_p50": null,
+      "auth_wh_p50": [
+        2480,
+        3508
+      ],
+      "fake_sizes": 0,
+      "auth_sizes": 1
+    }
+  },
+  "by_generator": {
+    "aiforge-gemini": 727,
+    "aiforge-ideogram": 85
+  },
+  "by_corpus": {
+    "cord": 200,
+    "sroie": 189,
+    "wildreceipt": 339,
+    "xfund": 84
+  },
+  "overlap_with_doctwin_train": {
+    "max_hamming": 10,
+    "fakes_near_train": 455,
+    "authentic_near_train": 646,
+    "authentic_near_test": 3,
+    "fakes_near_train_by_corpus": {
+      "cord": 161,
+      "wildreceipt": 229,
+      "xfund": 65
+    },
+    "excluded_fakes_by_corpus": {
+      "cord": 199,
+      "wildreceipt": 234,
+      "xfund": 66
+    },
+    "clean_rows": 616,
+    "clean_fakes": 313,
+    "clean_fakes_scorable": 310,
+    "clean_fakes_by_kind": {
+      "corpus": 1,
+      "raw": 284,
+      "none": 3,
+      "exact": 25
+    },
+    "clean_fakes_by_corpus": {
+      "cord": 1,
+      "sroie": 189,
+      "wildreceipt": 105,
+      "xfund": 18
+    },
+    "exact_clean_fakes": 309
+  }
+}

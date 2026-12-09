@@ -1,0 +1,32 @@
+# Data and downloads (bash scripts/setup_data.sh)
+/downloads/
+/data/*
+!/data/*.py
+/doctwin_data/
+/checkpoints/
+/generators/
+eval/test.json
+eval/gt/
+eval/baselines/repos/
+eval_aiforge/gt/masks/
+
+# Run outputs
+/outputs/
+/output_core/
+/output_aiforge/
+/logs/
+train/v2*/
+train/runs/
+train/mllm_sft/
+train/outputs/
+
+# Credentials
+.env
+.env.*
+!.env.example
+
+# Python / OS
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store

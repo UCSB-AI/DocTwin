@@ -1,0 +1,84 @@
+{
+ "data_root": "doctwin_data",
+ "n_entries": 15357,
+ "n_negative": 4154,
+ "n_fake": 11203,
+ "neg_pools": [
+  "orig",
+  "resample1024"
+ ],
+ "pool_for_setting": {
+  "F1": "resample1024",
+  "F2": "orig",
+  "F3": "orig"
+ },
+ "mask_area_bin_edges": [
+  0.000713,
+  0.00155,
+  0.002835,
+  0.005625
+ ],
+ "bbox_format": "tampered_bboxes = xywh (runner-facing); tampered_bboxes_xyxy = source",
+ "coverage": {
+  "F1/flux2-klein": {
+   "qc_failed": 1023,
+   "ok": 1266
+  },
+  "F1/qwen-image-edit": {
+   "qc_failed": 492,
+   "ok": 747
+  },
+  "F2/flux2-klein": {
+   "ok": 2638,
+   "qc_failed": 184
+  },
+  "F2/qwen-image-edit": {
+   "ok": 2357,
+   "qc_failed": 170
+  },
+  "F3/flux2-klein": {
+   "ok": 2188,
+   "qc_failed": 599
+  },
+  "F3/qwen-image-edit": {
+   "ok": 2007,
+   "qc_failed": 465
+  }
+ },
+ "qc_failures": {
+  "F1/flux2-klein": {
+   "ocr_mismatch": 4050,
+   "blank": 107,
+   "smear": 107
+  },
+  "F1/qwen-image-edit": {
+   "ocr_mismatch": 1936,
+   "blank": 131,
+   "smear": 246
+  },
+  "F2/flux2-klein": {
+   "ocr_mismatch": 736,
+   "smear": 1,
+   "blank": 2
+  },
+  "F2/qwen-image-edit": {
+   "ocr_mismatch": 678,
+   "smear": 2,
+   "blank": 1
+  },
+  "F3/flux2-klein": {
+   "ocr_mismatch": 4302,
+   "blank": 54
+  },
+  "F3/qwen-image-edit": {
+   "ocr_mismatch": 3227,
+   "blank": 8
+  }
+ },
+ "problems": [],
+ "regen_px": 1024,
+ "generators_filter": null,
+ "gt_sha256": "85e20ea6aabef7ae613457af808c8b0c8383243dfb269d3556606ad196a78799",
+ "gt_cross_checked": true,
+ "include_qc_failed": false
+}
