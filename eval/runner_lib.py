@@ -40,7 +40,7 @@ def load_table(eval_dir: str = "eval", data_root: str | None = None, quiet: bool
     d = Path(eval_dir)
     tp = d / "test.json"
     if not tp.is_file():
-        sys.exit(f"{tp} missing — run eval/build_eval_manifest.py first")
+        sys.exit(f"{tp} missing — bash scripts/setup_data.sh bench")
     rows = json.loads(tp.read_text())
     if isinstance(rows, dict):
         rows = rows["entries"]
@@ -48,7 +48,7 @@ def load_table(eval_dir: str = "eval", data_root: str | None = None, quiet: bool
     meta = json.loads(mp.read_text()) if mp.is_file() else {}
     if meta.get("problems") and not quiet:
         print(f"⚠️  the manifest recorded {len(meta['problems'])} problems — "
-              f"`build_eval_manifest.py --report` before trusting any number off this run")
+              f"check eval/test_meta.json before trusting any number off this run")
     root = Path(data_root or meta.get("data_root") or ".")
     return rows, meta, root
 

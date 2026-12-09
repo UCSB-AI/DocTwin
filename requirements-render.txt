@@ -1,4 +1,4 @@
-# Rendering environment for pipeline/run_edits.py (scripts/core.sh, scripts/trainset.sh render).
+# Rendering environment for pipeline/run_edits.py (only needed for scripts/regen_docile.sh).
 #
 #   conda create -n render python=3.11 -y && conda activate render
 #   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128

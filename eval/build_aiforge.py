@@ -97,7 +97,7 @@ def main() -> int:
     ap.add_argument("--pair-margin", type=float, default=0.5,
                     help="best must be <= this fraction of the runner-up")
     ap.add_argument("--seed", type=int, default=0, help="corpus-twin assignment order")
-    ap.add_argument("--raw-root", default="data", help="raw corpora (data/build_real_corpus.py --data-root)")
+    ap.add_argument("--raw-root", default="data", help="raw source corpora, searched for the forgeries' originals")
     ap.add_argument("--raw-max-mae", type=float, default=1.0,
                     help="max mean |diff| outside the mask for a recovered raw original to count as the twin")
     ap.add_argument("--recover-all", action="store_true",

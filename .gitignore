@@ -16,6 +16,7 @@ eval_aiforge/gt/masks/
 /output_aiforge/
 /logs/
 train/v2*/
+train/aiforge_train/
 train/runs/
 train/mllm_sft/
 train/outputs/

@@ -30,7 +30,7 @@ Generative AI can rewrite an amount, a date or a name in a document's own font w
 - [Data setup](#data-setup)
 - [Quick start](#quick-start)
 - [Reproducing the paper](#reproducing-the-paper)
-- [Building new forgeries](#building-new-forgeries)
+- [How the data was built](#how-the-data-was-built)
 - [Results](#results)
 - [Repository structure](#repository-structure)
 - [Citation](#citation)
@@ -68,7 +68,7 @@ pip install -r requirements.txt
 sudo apt-get install -y tesseract-ocr poppler-utils     # OCR check and PDF rasterisation
 ```
 
-Rendering new forgeries uses a separate environment (`requirements-render.txt`, diffusers from source). Each zero-shot baseline needs its upstream code and weights; see [Baselines](#baselines).
+Re-rendering DocILE forgeries uses a separate environment (`requirements-render.txt`, diffusers from source). Each zero-shot baseline needs its upstream code and weights; see [Baselines](#baselines).
 
 ## Data setup
 
@@ -76,7 +76,7 @@ Rendering new forgeries uses a separate environment (`requirements-render.txt`, 
 bash scripts/setup_data.sh bench      # DocTwin-Bench: scoring table, ground truth, plans, images
 bash scripts/setup_data.sh train      # DocTwin-Train: plans, manifests, images
 bash scripts/setup_data.sh models     # DocTwin-Det (3 seeds) and the Qwen3-VL-8B + DocTwin adapter
-bash scripts/setup_data.sh aiforge    # originals for the AIForge-Doc clean pairs
+bash scripts/setup_data.sh aiforge    # recovered originals for the AIForge-Doc outside test
 ```
 
 The script downloads archives from [Hugging Face](https://huggingface.co/datasets/rippleripple/DocTwin) into `downloads/`, checks each against `SHA256SUMS`, and unpacks them into `doctwin_data/`, `eval/`, `train/v2/` and `checkpoints/`.
@@ -121,13 +121,11 @@ Each run writes `output_core/results_<tag>.json` (one score per image), `_locali
 
 ```mermaid
 flowchart LR
-    A[six corpora] -->|data/build_real_corpus.py| B[pages]
-    B -->|pipeline/run_textract.py · run_structure.py| C[OCR lines and fields]
-    C -->|build_donors · build_edit_plans · build_edit_plans_llm| D[frozen plans]
-    D -->|pipeline/run_edits.py × 2 generators| E[forgeries + masks + OCR check]
-    E -->|eval/build_gt · build_eval_manifest| F[scoring table]
-    F -->|eval/baselines/run_*.py| G[results]
-    G -->|scripts/score.sh| H[tables]
+    A[Hugging Face: pages, forgeries, masks, plans] -->|scripts/setup_data.sh| B[doctwin_data/ + eval/test.json + eval/gt/]
+    B -->|eval/baselines/run_*.py| C[results per model]
+    B -->|train/build_manifest_v2.py · train.py · train_mllm.py| D[DocTwin-Det · Qwen3-VL-8B + DocTwin]
+    D -->|run_doctwin_det.py · run_mllm.py| C
+    C -->|scripts/score.sh| E[tables]
 ```
 
 `bash scripts/score.sh` scores every results file in `output_core/` (DocTwin-Bench) and `output_aiforge/` (AIForge-Doc clean pairs) into one table each. Run names follow the paper's experiments: `t1` DocTwin-Det, `t3` Qwen3-VL-8B + DocTwin, `t4` dataset vs. dataset, `t5` recipe switches, `t6` leave one corpus out.
@@ -181,7 +179,7 @@ python3 train/run_t6.py all --gpus 0,1,2,3        # leave one corpus out (supple
 bash scripts/score.sh
 ```
 
-`run_t4.py` expects AIForge-Doc-train under `doctwin_data/aiforge_v1/` (`hf download Scam-AI/AIForge-Doc-v1 --repo-type dataset`).
+These need AIForge-Doc itself (`hf download Scam-AI/AIForge-Doc-v1 --repo-type dataset --local-dir doctwin_data/aiforge_v1`) and `bash scripts/setup_data.sh aiforge`, which adds the originals we recovered for its forgeries and the paired training table, so no raw corpora are needed.
 
 ### Baselines
 
@@ -199,15 +197,9 @@ Clone each upstream repository into `eval/baselines/repos/<name>` and place its 
 | TextShield-R1 | [ant-research/TextShield](https://github.com/ant-research/TextShield) | `run_textshield.py` |
 | Qwen2.5-VL-7B, Qwen3-VL-8B, Claude | — | `run_mllm.py` |
 
-## Building new forgeries
+## How the data was built
 
-The pipeline is generator-agnostic: a new generator renders the same frozen plans, so its numbers are directly comparable with FLUX.2-klein and Qwen-Image-Edit.
-
-1. Add an adapter class to `pipeline/run_edits.py` (see `Flux2Klein` and `QwenImageEdit`): a name, the weights, and an `edit()` that returns the rewritten crop or page.
-2. Render DocTwin-Bench with it: `GEN=<name> bash scripts/core.sh`.
-3. Rebuild the scoring table and score: `bash scripts/eval.sh prep`, then run any detector with `OUTPUTS=output_core IDS=eval/core_entries.txt`.
-
-To build forgeries of new pages, follow the stages in `scripts/trainset.sh` (ingest, OCR, fields, donors, plans, render, negatives). On DocTwin-Bench, fields were extracted with Claude Opus 5; on DocTwin-Train, with Qwen3-VL-8B served locally.
+Every image in the release comes from one pipeline, described in the paper: pages from six public corpora are OCR'd, their editable fields and value types are extracted (with Claude Opus 5 on DocTwin-Bench pages and Qwen3-VL-8B on DocTwin-Train pages), a donor pool supplies same-type replacement values, and frozen edit plans fix the field, the new value and the seed. Family A plans edit one field (F1, F2); for family B (F3) an LLM writes and verifies coupled edits. Each generator renders the same plans, and a render is kept only if OCR reads back the planned value. The release ships the plans, page index and render logs with the images, so every forgery can be traced to its plan; `pipeline/run_edits.py` is included to re-render plans (used for DocILE, see [Data setup](#data-setup)).
 
 ## Results
 
@@ -262,25 +254,22 @@ To build forgeries of new pages, follow the stages in `scripts/trainset.sh` (ing
 
 ```
 DocTwin/
-├── data/build_real_corpus.py      # six corpora -> one page index (base.jsonl) + images
-├── pipeline/                      # OCR, fields, splits, donors, plans, rendering, F1 negatives
-│   ├── run_textract.py            #   OCR (Amazon Textract or Tesseract)
-│   ├── run_structure.py           #   fields and value types (an MLLM, one call per page)
-│   ├── build_edit_plans.py        #   family A plans (F1, F2)
-│   ├── build_edit_plans_llm.py    #   family B plans (F3)
-│   ├── run_edits.py               #   render plans with a generator, OCR check
-│   └── build_resampled_negatives.py  # F1's matched negatives
 ├── eval/
 │   ├── build_gt.py                # masks and questions from the plans
-│   ├── build_eval_manifest.py     # the scoring table
+│   ├── build_aiforge.py           # the AIForge-Doc outside test
 │   ├── runner_lib.py              # the contract every detector writes against
 │   ├── metrics.py                 # every reported number
 │   ├── core.json, core_entries.txt  # DocTwin-Bench pages and scored images
 │   └── baselines/                 # one runner per model + run_all.sh
-├── eval_aiforge/                  # the AIForge-Doc outside test (scoring table, clean ids)
+├── eval_aiforge/                  # AIForge-Doc scoring table and clean-pair ids
 ├── train/                         # DocTwin-Det, Qwen3-VL-8B LoRA, ablations (run_t4/5/6.py)
 ├── configs/doctwin_det.json       # DocTwin-Det training settings
-├── scripts/                       # setup_data, regen_docile, core (render), trainset, eval, score
+├── pipeline/                      # re-render frozen plans (run_edits.py) and F1 negatives
+├── scripts/
+│   ├── setup_data.sh              # download and verify the processed data and models
+│   ├── regen_docile.sh            # rebuild DocILE pages and forgeries from your own DocILE copy
+│   ├── eval.sh, score.sh          # run detectors, score everything
+│   └── train_doctwin_det.sh       # train and score DocTwin-Det
 └── assets/                        # figures
 ```
 

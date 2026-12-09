@@ -748,7 +748,7 @@ SPLIT = {"name": "test"}
 def load_split(out: Path) -> list[str]:
     sp = out / "splits" / f"{SPLIT['name']}.json"
     if not sp.is_file():
-        sys.exit(f"no {sp} — run pipeline/build_splits.py first")
+        sys.exit(f"no {sp} — bash scripts/setup_data.sh bench (or train)")
     d = json.load(sp.open())
     print(f"split {sp}: n={d['n']} sha {d['ids_sha256'][:12]}"
           f"   ⇠ must match the host you consider authoritative")
@@ -760,7 +760,7 @@ def load_plans(out: Path, family: str, override: str | None = None) -> list[dict
     f = Path(override) if override else out / "edit_plans" / f"family_{family.lower()}.jsonl"
     if not f.is_file():
         sys.exit(f"no {f} — build family {family} first "
-                 f"({'build_edit_plans.py' if family == 'A' else 'build_edit_plans_llm.py --emit'})"
+                 "(bash scripts/setup_data.sh)"
                  f"{'' if override else ', or point --plans at a planner shard'}")
     latest, order = {}, []
     for r in read_jsonl(f):

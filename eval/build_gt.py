@@ -40,7 +40,7 @@ COLS = ("left", "centre", "right")
 
 
 def sig(s: str) -> str:
-    """The planner's own format signature (`build_edit_plans.sig`), reused here deliberately."""
+    """The planner's own format signature (the same rule the plans used)."""
     return "".join("9" if c.isdigit() else "A" if c.isupper() else "a" if c.islower() else c
                    for c in str(s))
 
@@ -378,7 +378,7 @@ def build(a):
         sys.exit(f"no base.jsonl under {out}")
     sp = out / "splits" / f"{getattr(a, 'split', 'test')}.json"
     if not sp.is_file():
-        sys.exit(f"{sp} missing — run pipeline/build_splits.py first")
+        sys.exit(f"{sp} missing — bash scripts/setup_data.sh bench (or train)")
     split = set(json.loads(sp.read_text())["ids"])
 
     plans = []

@@ -184,7 +184,7 @@ def main():
     print(json.dumps(summary, indent=2))
     if a.f1_real == "negative" and "F1" in settings and stats["skip:F1_no_negative"]:
         print(f"⚠️  {stats['skip:F1_no_negative']} F1 renders skipped: no matched negative yet "
-              f"(run `bash trainset.sh negatives`)", file=sys.stderr)
+              f"(bash scripts/setup_data.sh train)", file=sys.stderr)
 
 
 if __name__ == "__main__":
