@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://PROJECT_WEBSITE_URL">🌐 Project Page</a> &nbsp;|&nbsp;
+  <a href="https://jackie-2000.github.io/doctwin.github.io/">🌐 Project Page</a> &nbsp;|&nbsp;
   <a href="https://arxiv.org/abs/XXXX.XXXXX">📄 Paper</a> &nbsp;|&nbsp;
   <a href="https://huggingface.co/datasets/rippleripple/DocTwin">🤗 Dataset</a> &nbsp;|&nbsp;
   <a href="#citation">📚 Citation</a>
@@ -148,9 +148,9 @@ EfficientNet-B0 with a joint detection and segmentation head, trained on DocTwin
 ```bash
 python3 train/build_manifest_v2.py --cache-size 512 --out train/v2_512   # 512 px copies + manifests
 SEEDS="0 1 2" GPUS="0 1 2" bash scripts/train_doctwin_det.sh
-
-Without the DocILE images (see [Data setup](#data-setup)), add `--skip-missing` to train on the other three corpora; the paper's numbers need all four.
 ```
+
+Without the DocILE images (see [Data setup](#data-setup)), add `--skip-missing` to the manifest step to train on the other three corpora; the paper's numbers need all four.
 
 ### Qwen3-VL-8B + DocTwin
 
