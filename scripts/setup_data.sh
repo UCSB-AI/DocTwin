@@ -4,7 +4,8 @@
 #   bash scripts/setup_data.sh bench      # DocTwin-Bench: scoring table, ground truth, plans, images
 #   bash scripts/setup_data.sh train      # DocTwin-Train: plans, manifests, images
 #   bash scripts/setup_data.sh aiforge    # originals for the AIForge-Doc clean pairs (+ how to get AIForge-Doc)
-#   bash scripts/setup_data.sh models     # DocTwin-Det (3 seeds) and the Qwen3-VL-8B + DocTwin adapter
+#   bash scripts/setup_data.sh models     # DocTwin-Det (3 seeds) and the Qwen3-VL-8B + DocTwin LoRA adapter
+#   MERGED=1 bash scripts/setup_data.sh models   # also the merged Qwen3-VL-8B + DocTwin weights (16 GB, for vllm serve)
 #   bash scripts/setup_data.sh all
 #
 # Downloads go to downloads/ and are unpacked in the repo root. DocILE pages are not redistributed:
@@ -71,7 +72,9 @@ models() {
       cp "$DL/models/doctwin-det/seed$i/$f" "checkpoints/doctwin-det/seed$i/$f"
     done
   done
-  for f in $(awk '$2 ~ /^models\/qwen3-vl-8b-doctwin\// {print $2}' "$DL/SHA256SUMS"); do
+  local pat='^models/qwen3-vl-8b-doctwin/adapter/'
+  [ "${MERGED:-0}" = "1" ] && pat='^models/qwen3-vl-8b-doctwin/'
+  for f in $(awk -v p="$pat" '$2 ~ p {print $2}' "$DL/SHA256SUMS"); do
     fetch "$f"
     mkdir -p "checkpoints/$(dirname "${f#models/}")"
     cp "$DL/$f" "checkpoints/${f#models/}"

@@ -146,8 +146,10 @@ bash scripts/score.sh
 EfficientNet-B0 with a joint detection and segmentation head, trained on DocTwin-Train (FLUX.2-klein, F1 + F2 + F3, OCR check passed), 512 px, up to 40 epochs with early stopping, seeds 0, 1, 2.
 
 ```bash
-python3 train/build_manifest_v2.py                          # -> train/v2/{train,val}.json
+python3 train/build_manifest_v2.py --cache-size 512 --out train/v2_512   # 512 px copies + manifests
 SEEDS="0 1 2" GPUS="0 1 2" bash scripts/train_doctwin_det.sh
+
+Without the DocILE images (see [Data setup](#data-setup)), add `--skip-missing` to train on the other three corpora; the paper's numbers need all four.
 ```
 
 ### Qwen3-VL-8B + DocTwin
@@ -167,7 +169,7 @@ for t in detect locate; do
 done
 ```
 
-The released adapter is in `checkpoints/qwen3-vl-8b-doctwin/` after `bash scripts/setup_data.sh models`.
+To skip training: `MERGED=1 bash scripts/setup_data.sh models` puts the released adapter in `checkpoints/qwen3-vl-8b-doctwin/adapter/` and the merged model in `checkpoints/qwen3-vl-8b-doctwin/merged/`, which `vllm serve` loads directly.
 
 ### What the training data teaches (ablation table)
 

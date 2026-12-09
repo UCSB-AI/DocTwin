@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Train DocTwin-Det with the paper's settings (configs/doctwin_det.json), one run per seed, then score it.
 #
-#   python3 train/build_manifest_v2.py            # once: DocTwin-Train -> train/v2/{train,val}.json
+#   python3 train/build_manifest_v2.py --cache-size 512 --out train/v2_512   # once
 #   SEEDS="0 1 2" GPUS="0 1 2" bash scripts/train_doctwin_det.sh
 #
 # Each seed trains on its own GPU and writes train/runs/t1_flux_s<seed>/best.pth, then

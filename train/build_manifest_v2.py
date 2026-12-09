@@ -57,6 +57,8 @@ def main():
     ap.add_argument("--cache-size", type=int, default=0,
                     help="also write images squashed to NxN under <root>/cache<N>/ (see docstring)")
     ap.add_argument("--workers", type=int, default=16, help="processes for --cache-size")
+    ap.add_argument("--skip-missing", action="store_true",
+                    help="drop entries whose images are not on disk (e.g. DocILE before scripts/regen_docile.sh)")
     a = ap.parse_args()
 
     root = Path(a.root)
@@ -134,6 +136,17 @@ def main():
                                "source_dataset": base[did]["source_dataset"], "real": twin,
                                "real_kind": "source" if twin == real else "matched_negative",
                                "fake_single": fake(r, gen), "fake_multi": None})
+
+    if a.skip_missing:
+        for split, rows in out.items():
+            keep = []
+            for e in rows:
+                paths = [e["real"]] + [e[k]["path"] for k in ("fake_single", "fake_multi") if e.get(k)]
+                if all((root / q).is_file() for q in paths):
+                    keep.append(e)
+                else:
+                    stats[f"skip:missing_image:{e['source_dataset']}"] += 1
+            out[split] = keep
 
     if a.cache_size:
         n = a.cache_size
