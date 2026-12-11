@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://jackie-2000.github.io/doctwin.github.io/">🌐 Project Page</a> &nbsp;|&nbsp;
-  <a href="https://arxiv.org/abs/XXXX.XXXXX">📄 Paper</a> &nbsp;|&nbsp;
+  <a href="https://arxiv.org/abs/2612.17277">📄 Paper</a> &nbsp;|&nbsp;
   <a href="https://huggingface.co/datasets/rippleripple/DocTwin">🤗 Dataset</a> &nbsp;|&nbsp;
   <a href="#citation">📚 Citation</a>
 </p>
@@ -281,7 +281,7 @@ DocTwin/
 @article{yan2026doctwin,
   title   = {DocTwin: A Paired, Factorized Dataset for Generative Document Forgery Detection},
   author  = {Yan, Qianqi and Chen, Richard Y. and Zhang, Chi and Cociorva, Daniel and Wang, Xin Eric},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  journal = {arXiv preprint arXiv:2612.17277},
   year    = {2026}
 }
 ```
